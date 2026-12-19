@@ -82,7 +82,7 @@ Method: we used the `contrast.cjs` and `targets.cjs` tools of the Spaces review 
 | Input text | ≥ 16 px | iOS Safari zooms the page below 16 px |
 | Spacing | Multiples of 4 | Material 3 (4 dp steps). Refactoring UI p.1273 |
 | One card level | 0 boxes with a fill, a border, or a shadow inside a card | Apple HIG (box views). Refactoring UI p.1316. Laws of UX (common region) |
-| Touch target | ≥ 44 × 44 px, ≥ 44 px apart | Apple HIG. WCAG 2.2 SC 2.5.5 |
+| Touch target | ≥ 44 × 44 px, ≥ 44 px apart. This is stricter than WCAG 2.2 SC 2.5.8 (AA, 24 px with a spacing exception). | Apple HIG. WCAG 2.2 SC 2.5.5 (AAA) |
 | One focus for each screen | ≤ 1 primary button | Laws of UX (Von Restorff effect) |
 
 The full list with page numbers is in [`skills/spaces-design-free/references/sources.md`](skills/spaces-design-free/references/sources.md).

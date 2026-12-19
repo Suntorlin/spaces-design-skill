@@ -3,7 +3,7 @@ name: spaces-design-free
 description: Core UI rules from the Spaces Design System, each one a number you can measure. Covers color roles and contrast, the type scale, the 4-pixel spacing grid, 44-pixel touch targets, and one primary action per screen. Use this skill whenever you build, restyle, or review a user interface, even when the user does not say "design system". For example, a web page, a React, Vue, or Svelte component, or a Tailwind layout. Also a settings page, a form, a dashboard, a landing page, or a mobile screen. Also use it when the user asks for a UI that is clean, minimal, accessible, or consistent, or asks why a UI looks cluttered. Do not use it for backend code, data charts, or logo and illustration work.
 license: Free to use. Not for resale. See LICENSE.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Spaces Design · Free core rules
@@ -91,7 +91,12 @@ Sources for the 4-pixel grid: Material 3 increases component padding in 4 dp ste
 | Focus | Keyboard focus shows a 2 px ring. | Spaces §9 |
 | Icon-only buttons | Use them only for close (✕), accept (✓), add (+), more (…), and help (?). Give each one an `aria-label` and a tooltip. For other actions, use a button with text. | NN/g icon study (47% read "×" as close), Spaces decision #29 |
 
-WCAG 2.2 SC 2.5.8 (AA) sets 24 × 24 px as the legal minimum. Spaces uses 44 px for every target.
+Two rules apply to target size. Keep them separate when you report results:
+
+- Spaces and Apple HIG: each target ≥ 44 × 44 px. Report the count of targets below 44 px.
+- WCAG 2.2 SC 2.5.8 (AA): each target ≥ 24 × 24 px. A smaller target also passes when a 24 px circle on its center touches no other target. The circle also must not touch the circle of another small target. A link inside a sentence also passes. Report only the targets that fail after these exceptions.
+
+Spaces uses 44 px for every target.
 
 ## 5. One screen, one task, one focus
 

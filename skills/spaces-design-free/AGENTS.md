@@ -27,7 +27,7 @@ Apply these rules to each UI change. Measure them on the rendered page before yo
 - One card level: no box with a fill, a border, or a drop shadow inside a card. Inside a card, group with spacing, a small label, or a hairline. Controls, media, status alerts, and table row stripes do not count.
 
 ### Touch targets
-- Each tappable element has a hit area ≥ 44 × 44 px (Apple HIG, WCAG 2.2 SC 2.5.5).
+- Each tappable element has a hit area ≥ 44 × 44 px (Apple HIG, WCAG 2.2 SC 2.5.5 AAA). This is stricter than WCAG 2.2 SC 2.5.8 (AA, 24 px with a spacing exception). Report the two results separately.
 - Adjacent targets are ≥ 44 px apart, center to center. Hit areas do not overlap.
 - Each tappable element has a pressed state and a 2 px focus ring.
 - Icon-only buttons: close (✕), accept (✓), add (+), more (…), help (?) only. Each has an `aria-label` and a tooltip.

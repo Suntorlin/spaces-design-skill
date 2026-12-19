@@ -21,7 +21,8 @@ Spaces sorts sources into 5 levels. When two sources disagree, the higher level 
 | Text contrast 4.5:1, large text 3:1 | WCAG 2.2 SC 1.4.3 Contrast (Minimum). Large text = 18 pt (24 px) regular or 14 pt (18.7 px) bold. |
 | Icons and control edges 3:1 | WCAG 2.2 SC 1.4.11 Non-text Contrast |
 | Color is not the only signal | WCAG 2.2 SC 1.4.1 Use of Color |
-| Target 44 × 44 | WCAG 2.2 SC 2.5.5 Target Size (Enhanced, AAA). SC 2.5.8 (AA) sets 24 × 24. |
+| Target 44 × 44 | WCAG 2.2 SC 2.5.5 Target Size (Enhanced, AAA). |
+| Target 24 × 24 (a separate, lower rule) | WCAG 2.2 SC 2.5.8 Target Size (Minimum, AA). A smaller target passes when a 24 px circle on its center does not touch another target. Links inside a sentence pass. |
 
 ## Research and guides (levels 2–4)
 
