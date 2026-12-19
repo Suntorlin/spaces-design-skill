@@ -3,7 +3,7 @@ name: spaces-design-free
 description: Core UI rules from the Spaces Design System, each one a number you can measure. Covers color roles and contrast, the type scale, the 4-pixel spacing grid, 44-pixel touch targets, and one primary action per screen. Use this skill whenever you build, restyle, or review a user interface, even when the user does not say "design system". For example, a web page, a React, Vue, or Svelte component, or a Tailwind layout. Also a settings page, a form, a dashboard, a landing page, or a mobile screen. Also use it when the user asks for a UI that is clean, minimal, accessible, or consistent, or asks why a UI looks cluttered. Do not use it for backend code, data charts, or logo and illustration work.
 license: Free to use. Not for resale. See LICENSE.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Spaces Design · Free core rules
@@ -74,6 +74,8 @@ Rules:
 2. A container has the same padding on all 4 sides. Source: Spaces §4, decision #15.
 3. Inner corner radius = outer radius − padding. Source: Spaces §6.
 4. Use spacing first to make groups. Use a background color second. Use a border last. Source: Refactoring UI p.1316–1317.
+5. One card level. Do not put a box that has a fill, a border, or a drop shadow inside a card. Inside a card, show sub-groups with spacing (8 inside a group, 24 between groups), a small label, or a hairline. Count of boxes inside cards = 0. Source: Apple HIG (box views), Refactoring UI p.1316–1317, Laws of UX (common region), Spaces §4.1 and decision #38.
+6. These do not count as boxes: buttons, inputs, chips, switches, tabs, code blocks, images, video, status alerts, popovers, and table row stripes. A bordered box around a table inside a card counts.
 
 Sources for the 4-pixel grid: Material 3 increases component padding in 4 dp steps (p.661). Spaces §4 and decision #1.
 
@@ -114,9 +116,10 @@ Do these checks on the rendered page, not on the source code. If you cannot open
 1. **Contrast.** For each text style and each icon, calculate the contrast ratio against the real background color. Body text ≥ 4.5:1. Text ≥ 24 px ≥ 3:1. Icons and input edges ≥ 3:1. Check light mode and dark mode.
 2. **Targets.** Paste the script from `references/check-targets.js` into the browser console. It lists each tappable element with a hit area < 44 × 44 px. The list must be empty.
 3. **Grid.** Each padding, margin, gap, and line height is a multiple of 4.
-4. **Scale.** Each font size is in the type scale table. No weight is above 500.
-5. **Focus.** Count the primary buttons on each screen. The count is 0 or 1. Count the emphasized elements. The count is 0 or 1.
-6. **Text.** Delete each eyebrow, subtitle, and description line. If the screen is still clear without a line, keep the line deleted.
+4. **Cards.** Count the boxes with a fill, a border, or a drop shadow inside each card. Do not count the items in rule 6 of section 3. The count is 0.
+5. **Scale.** Each font size is in the type scale table. No weight is above 500.
+6. **Focus.** Count the primary buttons on each screen. The count is 0 or 1. Count the emphasized elements. The count is 0 or 1.
+7. **Text.** Delete each eyebrow, subtitle, and description line. If the screen is still clear without a line, keep the line deleted.
 
 Report the measured numbers to the user, for example: "Smallest contrast 4.9:1. Smallest target 44 × 44."
 

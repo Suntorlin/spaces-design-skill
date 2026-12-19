@@ -12,7 +12,7 @@ This skill gives your coding agent 5 groups of UI rules. Each rule is a number t
 
 1. Color roles and contrast: body text ≥ 4.5:1, text ≥ 24 px ≥ 3:1, icons and input edges ≥ 3:1.
 2. Type scale: 10 sizes from 34 px to 11 px. Line heights are multiples of 4.
-3. Spacing: all values are multiples of 4.
+3. Spacing: all values are multiples of 4. One card level: no box inside a card.
 4. Touch targets: each tappable element ≥ 44 × 44 px.
 5. One screen, one task: ≤ 1 primary button and ≤ 1 focus for each screen.
 
@@ -81,6 +81,7 @@ Method: we used the `contrast.cjs` and `targets.cjs` tools of the Spaces review 
 | Smallest text | 11 px | Apple HIG |
 | Input text | ≥ 16 px | iOS Safari zooms the page below 16 px |
 | Spacing | Multiples of 4 | Material 3 (4 dp steps). Refactoring UI p.1273 |
+| One card level | 0 boxes with a fill, a border, or a shadow inside a card | Apple HIG (box views). Refactoring UI p.1316. Laws of UX (common region) |
 | Touch target | ≥ 44 × 44 px, ≥ 44 px apart | Apple HIG. WCAG 2.2 SC 2.5.5 |
 | One focus for each screen | ≤ 1 primary button | Laws of UX (Von Restorff effect) |
 

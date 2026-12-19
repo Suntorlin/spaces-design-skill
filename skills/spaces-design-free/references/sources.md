@@ -38,6 +38,9 @@ Spaces sorts sources into 5 levels. When two sources disagree, the higher level 
 | Gaps between groups > gaps inside groups | Refactoring UI (book p.1279–1281) |
 | Hand-picked type scale, whole pixels | Refactoring UI (book p.1282–1283) |
 | Spacing before background, background before border | Refactoring UI (book p.1316–1317) |
+| One card level: sub-groups use padding and alignment, not a box inside a box | Apple Human Interface Guidelines, Box views (book p.641) |
+| Too many borders make a layout look cluttered. Spacing alone can show groups. | Laws of UX, Law of Common Region (book p.1223) |
+| Dividers can show a nested parent-child relation | Material 3, Dividers (book p.787) |
 | Destructive action is not the primary button | Refactoring UI (book p.1271) |
 | One stand-out element per screen | Laws of UX, Von Restorff effect (book p.1197–1198) |
 | Fewer choices, show a default | Laws of UX, Hick's law (book p.1183) |
@@ -57,3 +60,4 @@ Spaces sorts sources into 5 levels. When two sources disagree, the higher level 
 | Input field 44 high, 16 px text, 3:1 bottom border | Decision #21 |
 | Icon-only buttons limited to 5 icons | Decision #29 |
 | No eyebrows, subtitles, or description lines | Manual §0 principle 5, §13 |
+| One card level, with exceptions | Manual §4.1, Decision #38 |

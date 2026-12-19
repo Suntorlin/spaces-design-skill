@@ -24,6 +24,7 @@ Apply these rules to each UI change. Measure them on the rendered page before yo
 - Container padding: 16. Small containers: 12.
 - Gaps between blocks: 24. Gaps between sections: 32. Phone page margin: 20.
 - Gaps inside a group are smaller than gaps between groups. Padding is the same on all 4 sides.
+- One card level: no box with a fill, a border, or a drop shadow inside a card. Inside a card, group with spacing, a small label, or a hairline. Controls, media, status alerts, and table row stripes do not count.
 
 ### Touch targets
 - Each tappable element has a hit area ≥ 44 × 44 px (Apple HIG, WCAG 2.2 SC 2.5.5).
