@@ -20,7 +20,14 @@ The agent loads the skill when you ask for UI work. You do not have to say "desi
 
 ### Install in 30 seconds
 
-**Claude Code**
+**Claude Code** (plugin, recommended)
+
+```text
+/plugin marketplace add Suntorlin/spaces-design-skill
+/plugin install spaces-design@spaces-design-skill
+```
+
+**Claude Code** (copy the folder)
 
 ```sh
 git clone https://github.com/Suntorlin/spaces-design-skill.git
@@ -100,7 +107,14 @@ See [LICENSE](LICENSE).
 
 ### 30 秒安装
 
-**Claude Code**
+**Claude Code**（插件，推荐）
+
+```text
+/plugin marketplace add Suntorlin/spaces-design-skill
+/plugin install spaces-design@spaces-design-skill
+```
+
+**Claude Code**（复制文件夹）
 
 ```sh
 git clone https://github.com/Suntorlin/spaces-design-skill.git
