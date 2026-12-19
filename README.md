@@ -11,7 +11,7 @@ An agent skill that makes Claude Code and Codex build user interfaces that pass 
 This skill gives your coding agent 5 groups of UI rules. Each rule is a number that you can measure in a browser. Each rule names its source.
 
 1. Color roles and contrast: body text ≥ 4.5:1, text ≥ 24 px ≥ 3:1, icons and input edges ≥ 3:1.
-2. Type scale: 11 sizes from 34 px to 11 px. Line heights are multiples of 4.
+2. Type scale: 10 sizes from 34 px to 11 px. Line heights are multiples of 4.
 3. Spacing: all values are multiples of 4.
 4. Touch targets: each tappable element ≥ 44 × 44 px.
 5. One screen, one task: ≤ 1 primary button and ≤ 1 focus for each screen.
