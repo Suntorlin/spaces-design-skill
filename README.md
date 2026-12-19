@@ -42,7 +42,7 @@ Run this command in the root folder of your project.
 
 ### Test: with and without the skill
 
-We gave Claude Code (Sonnet) the same request 6 times: "Make a simple settings page in one HTML file." The request did not mention design rules. 4 runs had the skill. 2 runs did not have the skill. We measured each page at 390 px and 1280 px, in light mode and dark mode.
+We gave Claude Code (Sonnet) the same request 6 times, in Chinese. In English, the request is: "Make a simple settings page in one HTML file." The request did not mention design rules. 4 runs had the skill. 2 runs did not have the skill. We measured each page at 390 px and 1280 px, in light mode and dark mode.
 
 | Result | With the skill (4 runs) | Without the skill (2 runs) |
 |---|---|---|
