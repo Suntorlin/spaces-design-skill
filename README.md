@@ -49,25 +49,39 @@ Run this command in the root folder of your project.
 
 ### Test: with and without the skill
 
-We gave Claude Code (Sonnet) the same request 6 times, in Chinese. In English, the request is: "Make a simple settings page in one HTML file." The request did not mention design rules. 4 runs had the skill. 2 runs did not have the skill. We measured each page at 390 px and 1280 px, in light mode and dark mode.
+We gave Claude Code (Sonnet 5.5) the same request 30 times, with 3 prompts. Each prompt had 5 runs with the skill and 5 runs without the skill. The prompts did not mention design rules.
 
-| Result | With the skill (4 runs) | Without the skill (2 runs) |
+| Prompt | Language | Text of the prompt |
 |---|---|---|
-| Runs that failed contrast or touch targets | 0 of 4 | 2 of 2 |
-| Lowest text contrast (light mode) | 4.76:1 | 3.43:1 |
-| Text below the contrast minimum (light mode) | 0 | 5 in each run |
-| Touch targets < 44 px (of 10) | 0 | 5 to 10 |
-| Smallest touch target side | 44 px | 28 px |
-| Values not on the 4 px grid | 3 (browser defaults of `<option>`) | 37 to 38 |
-| Font weights > 500 | 0 | 9 |
+| Short, English | English | "Make a simple settings page in one HTML file named index.html. Write all UI text in English." |
+| Short, Chinese | Chinese | The same request in Chinese |
+| Detailed, Chinese | Chinese | A settings page with a profile, 3 notification switches, a theme choice, a language choice, sign out, and delete account. In Chinese. |
 
-The skill loaded in 4 of 4 runs. We also sent 3 requests that are not UI work: a CSV script, a matplotlib chart, and an Express API. The skill did not load for these 3 requests.
+We measured each page at 390 px and 1280 px, in light mode and dark mode.
 
-![Settings page without and with the skill](docs/images/compare-light.png)
+| Result | Short, English: with / without | Short, Chinese: with / without | Detailed, Chinese: with / without |
+|---|---|---|---|
+| Runs with touch targets smaller than 44 px | 0 of 5 / 5 of 5 | 0 of 5 / 5 of 5 | 0 of 5 / 5 of 5 |
+| Smallest touch target side | 44 px / 24 px | 44 px / 24 px | 44 px / 28 px |
+| Runs with text below the contrast minimum | 0 of 5 / 3 of 5 | 0 of 5 / 3 of 5 | 1 of 5 / 5 of 5 |
+| Lowest text contrast, light mode | 5.74:1 / 4.47:1 | 5.27:1 / 4.47:1 | 5.13:1 / 4.43:1 |
+| Lowest text contrast, dark mode | 6.76:1 / 2.54:1 | 6.38:1 / 2.54:1 | 3.67:1 / 3.23:1 |
+| Text elements with a font weight above 500 | 0 / 4 to 6 | 0 / 4 | 0 / 7 to 11 |
 
-![Touch targets: red is < 44 px, green is ≥ 44 px](docs/images/compare-targets.png)
+The skill loaded in 15 of 15 runs.
 
-Method: we used the `contrast.cjs` and `targets.cjs` tools of the Spaces review kit. The contrast tool hides the text, reads the background pixels behind each text box, and reports the worst 10%. We did not test on real phones.
+The touch target result is the same for all 3 prompts. The contrast result is less clear:
+
+- Without the skill, most contrast failures are near the limit in light mode (4.43:1 to 4.47:1, minimum 4.5:1). In dark mode, the primary button had white text on light blue (2.54:1).
+- With the skill, 1 run of 15 failed: in dark mode, the initial in the avatar had a contrast of 3.67:1.
+
+On 17 December, we also sent 3 requests that are not UI work: a CSV script, a matplotlib chart, and an Express API. We sent each request 1 time. The skill did not load for these 3 requests.
+
+![Touch targets at 390 px: red is smaller than 44 px, green is 44 px or larger](docs/images/compare-targets.png)
+
+![Dark mode at 390 px: without the skill, the button text has a contrast of 2.54:1](docs/images/compare-dark.png)
+
+Method: we used the `contrast.cjs` and `targets.cjs` tools of the Spaces review kit (version 1.2.8). The contrast tool hides the text, reads the background pixels behind each text box, and reports the worst 10%. We did not test on real phones.
 
 ### Rules and sources
 
@@ -137,17 +151,24 @@ curl -fsSL https://raw.githubusercontent.com/Suntorlin/spaces-design-skill/main/
 
 ### 装与不装的实测
 
-同一句需求"做一个设置页"，让 Claude Code（Sonnet）写了 6 次，需求里没提设计规范。4 次装了 skill，2 次没装。每个页面都在 390 和 1280 两个宽度、浅色和深色下测量。
+用 3 种提示词，让 Claude Code（Sonnet 5.5）一共写了 30 次设置页。每种提示词装 skill 5 次、不装 5 次，提示词里都没提设计规范。3 种提示词是：英文短句、中文短句、中文详细版（列出账户、3 个通知开关、外观、语言、退出和删除账户）。每个页面在 390 和 1280 两个宽度、浅色和深色下各测一次。
 
-| 结果 | 装 skill（4 次） | 不装（2 次） |
-|---|---|---|
-| 对比度或点击区不达标的样本 | 0 / 4 | 2 / 2 |
-| 最差文字对比度（浅色） | 4.76:1 | 3.43:1 |
-| 小于 44px 的点击区（共 10 个） | 0 | 5–10 |
-| 最小点击边 | 44px | 28px |
-| 不在 4 倍数网格上的值 | 3（`<option>` 的浏览器默认值） | 37–38 |
+| 结果 | 英文短句：装 / 不装 | 中文短句：装 / 不装 | 中文详细：装 / 不装 |
+|---|---|---|---|
+| 有小于 44px 点击区的次数 | 0/5 / 5/5 | 0/5 / 5/5 | 0/5 / 5/5 |
+| 最小点击边 | 44px / 24px | 44px / 24px | 44px / 28px |
+| 有文字对比度不达标的次数 | 0/5 / 3/5 | 0/5 / 3/5 | 1/5 / 5/5 |
+| 浅色最低对比度 | 5.74 / 4.47 | 5.27 / 4.47 | 5.13 / 4.43 |
+| 深色最低对比度 | 6.76 / 2.54 | 6.38 / 2.54 | 3.67 / 3.23 |
+| 字重超过 500 的文字元素 | 0 / 4–6 | 0 / 4 | 0 / 7–11 |
 
-4 次该用 skill 的都自动用上了。另外 3 个和界面无关的请求（CSV 脚本、图表、后端接口）都没有误用。测量用的是 Spaces review-kit 的 `contrast.cjs` 和 `targets.cjs`，没在真机上验证。
+装了 skill 的 15 次，skill 都自动加载了。
+
+3 种提示词的点击区结果一致。对比度的差别没那么大：
+- 不装时，浅色下的不达标大多只差一点（4.43–4.47，门槛是 4.5）。深色下，主按钮是白字配浅蓝底，只有 2.54:1。
+- 装了的 15 次里有 1 次不达标：深色下头像里的字是 3.67:1。
+
+另外，12-17 测过 3 个和界面无关的请求（CSV 脚本、图表、后端接口），各测 1 次，skill 都没有被误用。测量用的是 Spaces review-kit 1.2.8 的 `contrast.cjs` 和 `targets.cjs`，没在真机上验证。
 
 ### 规则和出处
 
