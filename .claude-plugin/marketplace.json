@@ -1,7 +1,7 @@
 {
   "name": "spaces-design-skill",
   "owner": {
-    "name": "Suntorlin"
+    "name": "suntorai"
   },
   "metadata": {
     "description": "Spaces Design: measured UI rules for Claude Code."
@@ -10,6 +10,7 @@
     {
       "name": "spaces-design",
       "source": "./",
+      "license": "MIT",
       "description": "Measured UI rules for coding agents: contrast, type scale, 4 px spacing, 44 px touch targets, and one focus for each screen."
     }
   ]

@@ -1,9 +1,9 @@
 ---
 name: spaces-design-free
 description: Core UI rules from the Spaces Design System, each one a number you can measure. Covers color roles and contrast, the type scale, the 4-pixel spacing grid, 44-pixel touch targets, and one primary action per screen. Use this skill whenever you build, restyle, or review a user interface, even when the user does not say "design system". For example, a web page, a React, Vue, or Svelte component, or a Tailwind layout. Also a settings page, a form, a dashboard, a landing page, or a mobile screen. Also use it when the user asks for a UI that is clean, minimal, accessible, or consistent, or asks why a UI looks cluttered. Do not use it for backend code, data charts, or logo and illustration work.
-license: Free to use. Not for resale. See LICENSE.
+license: MIT
 metadata:
-  version: "1.1.1"
+  version: "1.2.2"
 ---
 
 # Spaces Design · Free core rules
@@ -112,6 +112,9 @@ Spaces uses 44 px for every target.
 | Destructive actions | A destructive action is never the primary button of a screen. Its warning dialog names the object ("Delete space"). | Spaces §11, Refactoring UI p.1271 |
 | Text style | Sentence case. No exclamation marks. No marketing words. | Spaces §13, decision #23 |
 | UI language | Write the UI text in the language of the user's request. This skill is in English. The UI that you build is not always in English. | Spaces §16 |
+| One line when it fits | Put short values (status, count, date, author) on one line, joined with " · ". Write "3 comments", not "Comments: 3". A list item uses 1 line. Use a second line only when 1 line does not fit. Do not use more than 2 lines. Exceptions: body text, data that users compare item by item (use a table), and narrow screens. | Apple HIG (lists, p.647), Material 3 (lists, p.788), Refactoring UI p.1268, Spaces §5.4 and decision #39 |
+| Edit in place | A value that users can change (a name, a status, a date, a cover image) is itself the editor. Click the value to change it in place. Do not put an "Edit" or "Change" text button next to it. On hover, show a light fill. On touch screens, show a permanent mark: a dotted underline for text, a ▾ for a choice, a camera badge on an image. Enter saves. Esc cancels. If the save fails, show the old value again and say why. | Apple HIG (direct manipulation, p.253), NN/g (edit in place), Spaces §10.2 and decision #45 |
+| Expand in place | Use this only for lists where users read a detail and stay, for example memories, settings, or a run tree. For items that users open to work on, for example tasks or reports, open their page, and restore the scroll position when users go back. When users tap a row in such a list, open its detail directly below that row. Do not show the detail at the top of the page or in another area. Keep only 1 row open. The tapped row must not move: when a row above it closes, adjust the scroll position by the same height. Set `aria-expanded` on the row. Enter or Space opens, Esc closes. | Apple HIG (disclosure controls, p.644–645), NN/g (accordions on mobile, p.2474), Spaces §10.3 and decision #46 |
 | No repeated labels | Do not show the same label twice, for example a group label and a row label with the same word. | Spaces §12 |
 
 ## Check before you finish
@@ -125,6 +128,7 @@ Do these checks on the rendered page, not on the source code. If you cannot open
 5. **Scale.** Each font size is in the type scale table. No weight is above 500.
 6. **Focus.** Count the primary buttons on each screen. The count is 0 or 1. Count the emphasized elements. The count is 0 or 1.
 7. **Text.** Delete each eyebrow, subtitle, and description line. If the screen is still clear without a line, keep the line deleted.
+8. **Lines.** Find 3 or more short lines (less than 20 characters each) stacked in one item. Join them into 1 line with " · ". Each list item has 1 or 2 lines.
 
 Report the measured numbers to the user, for example: "Smallest contrast 4.9:1. Smallest target 44 × 44."
 

@@ -42,6 +42,13 @@ Spaces sorts sources into 5 levels. When two sources disagree, the higher level 
 | One card level: sub-groups use padding and alignment, not a box inside a box | Apple Human Interface Guidelines, Box views (book p.641) |
 | Too many borders make a layout look cluttered. Spacing alone can show groups. | Laws of UX, Law of Common Region (book p.1223) |
 | Dividers can show a nested parent-child relation | Material 3, Dividers (book p.787) |
+| Keep list item text short. Show only the title and put the rest in a detail view. | Apple Human Interface Guidelines, Lists and tables (book p.647) |
+| List items have 1, 2, or 3 lines. A 3-line item on a phone becomes 2 lines on a large screen. | Material 3, Lists (book p.788, p.790). Spaces uses 2 lines at most. |
+| Do not use a label when the value explains itself. Combine the label and the value ("3 bedrooms"). | Refactoring UI (book p.1267–1268) |
+| Let users act on the object directly. A label is necessary only when the mapping is not clear. | Apple Human Interface Guidelines, Direct manipulation (book p.253) |
+| Edit in place works for narrow tables. Make the edit mode look different, so users do not change a value by mistake. | NN/g, Edit in place (book p.1812, p.2502) |
+| Put a disclosure control next to the content that it shows or hides | Apple Human Interface Guidelines, Disclosure controls (book p.644–645) |
+| On mobile, use a separate page or an accordion, not an overlay | NN/g, Mobile overlays (book p.2474) |
 | Destructive action is not the primary button | Refactoring UI (book p.1271) |
 | One stand-out element per screen | Laws of UX, Von Restorff effect (book p.1197–1198) |
 | Fewer choices, show a default | Laws of UX, Hick's law (book p.1183) |
@@ -62,3 +69,6 @@ Spaces sorts sources into 5 levels. When two sources disagree, the higher level 
 | Icon-only buttons limited to 5 icons | Decision #29 |
 | No eyebrows, subtitles, or description lines | Manual §0 principle 5, §13 |
 | One card level, with exceptions | Manual §4.1, Decision #38 |
+| One line when it fits, 2 lines at most for a list item | Manual §5.4, Decision #39 |
+| Edit in place, no "Edit" text buttons | Manual §10.2, Decision #45 |
+| Expand in place, 1 row open, the tapped row does not move. Only for lists where users read a detail and stay. | Manual §10.3, Decision #46 |

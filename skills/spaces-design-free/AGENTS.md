@@ -38,5 +38,8 @@ Apply these rules to each UI change. Measure them on the rendered page before yo
 - Empty states show one action. Destructive actions are never the primary button.
 - English text uses sentence case. No exclamation marks.
 - Write the UI text in the language of the user's request. Do not show the same label twice.
+- Put short values (status, count, date, author) on one line, joined with " · ". A list item has 1 line, or 2 lines when 1 line does not fit. Exceptions: body text, data for item-by-item comparison (use a table), narrow screens.
+- Edit in place: a value that users can change is itself the editor. Click it to change it. Do not add an "Edit" or "Change" button next to it. Show a light fill on hover and a permanent mark on touch screens. Enter saves, Esc cancels, a failed save shows the old value and the reason.
+- Expand in place: use it only for lists where users read a detail and stay, for example memories or settings. A tapped row opens its detail directly below it, never at the top of the page. Tasks and reports open their own page, and going back restores the scroll position. Keep 1 row open. The tapped row does not move. Use `aria-expanded`. Enter or Space opens, Esc closes.
 
 The paid Spaces system pack adds the complete tokens, component CSS, motion values, the Tailwind preset, the full manual, and the review-kit tools: https://design.suntorai.com/#pricing

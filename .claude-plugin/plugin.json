@@ -1,13 +1,14 @@
 {
   "name": "spaces-design",
-  "version": "1.1.1",
+  "version": "1.2.2",
   "description": "Measured UI rules for coding agents: contrast, type scale, 4 px spacing, 44 px touch targets, and one focus for each screen.",
   "author": {
-    "name": "Suntorlin",
+    "name": "suntorai",
     "url": "https://design.suntorai.com"
   },
   "homepage": "https://design.suntorai.com/en.html",
   "repository": "https://github.com/Suntorlin/spaces-design-skill",
+  "license": "MIT",
   "keywords": [
     "design",
     "ui",

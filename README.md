@@ -49,6 +49,8 @@ Run this command in the root folder of your project.
 
 ### Test: with and without the skill
 
+We did this test with version 1.1.1 of the skill. We did not repeat it with version 1.2.0 or later.
+
 We gave Claude Code (Sonnet 5.5) the same request 30 times, with 3 prompts. Each prompt had 5 runs with the skill and 5 runs without the skill. The prompts did not mention design rules.
 
 | Prompt | Language | Text of the prompt |
@@ -75,7 +77,7 @@ The touch target result is the same for all 3 prompts. The contrast result is le
 - Without the skill, most contrast failures are near the limit in light mode (4.43:1 to 4.47:1, minimum 4.5:1). In dark mode, the primary button had white text on light blue (2.54:1).
 - With the skill, 1 run of 15 failed: in dark mode, the initial in the avatar had a contrast of 3.67:1.
 
-On 17 December, we also sent 3 requests that are not UI work: a CSV script, a matplotlib chart, and an Express API. We sent each request 1 time. The skill did not load for these 3 requests.
+On 17 December, with an earlier version of the skill, we also sent 3 requests that are not UI work: a CSV script, a matplotlib chart, and an Express API. We sent each request 1 time. The skill did not load for these 3 requests.
 
 ![Touch targets at 390 px: red is smaller than 44 px, green is 44 px or larger](docs/images/compare-targets.png)
 
@@ -112,7 +114,9 @@ The paid system pack adds the complete tokens, the component CSS, the motion val
 
 ### License
 
-See [LICENSE](LICENSE).
+[MIT](LICENSE). Copyright (c) 2026 suntorai.
+
+The MIT License applies to the files in this repository only. The paid system pack has its own terms.
 
 ## 中文
 
@@ -151,6 +155,8 @@ curl -fsSL https://raw.githubusercontent.com/Suntorlin/spaces-design-skill/main/
 
 ### 装与不装的实测
 
+这次实测用的是 skill 1.1.1。1.2.0 及以后的版本没有重测。
+
 用 3 种提示词，让 Claude Code（Sonnet 5.5）一共写了 30 次设置页。每种提示词装 skill 5 次、不装 5 次，提示词里都没提设计规范。3 种提示词是：英文短句、中文短句、中文详细版（列出账户、3 个通知开关、外观、语言、退出和删除账户）。每个页面在 390 和 1280 两个宽度、浅色和深色下各测一次。
 
 | 结果 | 英文短句：装 / 不装 | 中文短句：装 / 不装 | 中文详细：装 / 不装 |
@@ -168,7 +174,7 @@ curl -fsSL https://raw.githubusercontent.com/Suntorlin/spaces-design-skill/main/
 - 不装时，浅色下的不达标大多只差一点（4.43–4.47，门槛是 4.5）。深色下，主按钮是白字配浅蓝底，只有 2.54:1。
 - 装了的 15 次里有 1 次不达标：深色下头像里的字是 3.67:1。
 
-另外，12-17 测过 3 个和界面无关的请求（CSV 脚本、图表、后端接口），各测 1 次，skill 都没有被误用。测量用的是 Spaces review-kit 1.2.8 的 `contrast.cjs` 和 `targets.cjs`，没在真机上验证。
+另外，12-17 用更早的版本测过 3 个和界面无关的请求（CSV 脚本、图表、后端接口），各测 1 次，skill 都没有被误用。测量用的是 Spaces review-kit 1.2.8 的 `contrast.cjs` 和 `targets.cjs`，没在真机上验证。
 
 ### 规则和出处
 
@@ -182,3 +188,7 @@ curl -fsSL https://raw.githubusercontent.com/Suntorlin/spaces-design-skill/main/
 - 体系包和价格：https://design.suntorai.com/#pricing
 
 付费体系包里还有完整的 tokens、组件 CSS、动效参数、Tailwind 预设、完整手册和 review-kit 检查工具。
+
+### 许可
+
+[MIT](LICENSE)，署名 suntorai。MIT 只适用于本仓库里的文件。付费体系包另有条款。
