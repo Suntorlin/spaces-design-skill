@@ -11,7 +11,7 @@
       "name": "spaces-design",
       "source": "./",
       "license": "MIT",
-      "description": "Measured UI rules for coding agents: contrast, type scale, 4 px spacing, 44 px touch targets, and one focus for each screen."
+      "description": "UI rules for coding agents: what to make prominent, when to use color, which text a user needs. Also numbers that you can measure: contrast, type scale, 4 px spacing, and 44 px touch targets."
     }
   ]
 }

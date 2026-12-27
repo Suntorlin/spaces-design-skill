@@ -7,7 +7,7 @@
 
 # Spaces Design Skill
 
-An agent skill for Claude Code and Codex. It gives your agent 5 groups of UI rules. Each rule is a number that you can measure in a browser, and each rule names its source.
+An agent skill for Claude Code and Codex. It tells your agent what to make prominent, when to use color, and which text a user needs. It also gives numbers that you can measure in a browser: contrast, type sizes, spacing, and touch targets.
 
 ```text
 /plugin marketplace add Suntorlin/spaces-design-skill
@@ -48,17 +48,19 @@ Download [the zip](https://design.suntorai.com/downloads/spaces-design-free.zip)
 <p>
   <img src="docs/art/contrast.webp" width="50%" alt="Contrast: body text is 4.5 to 1 or more"><img src="docs/art/type.webp" width="50%" alt="Type: 10 sizes from 34 to 11 pixels">
   <img src="docs/art/spacing.webp" width="50%" alt="Spacing: all values are multiples of 4"><img src="docs/art/target.webp" width="50%" alt="Touch target: 44 by 44 pixels or more">
-  <img src="docs/art/one.webp" width="100%" alt="One screen, one task: 1 focus">
+  <img src="docs/art/one.webp" width="100%" alt="One focus: the most important thing comes first">
 </p>
 
 1. **Contrast.** Body text ≥ 4.5:1. Text ≥ 24 px, icons, and input edges ≥ 3:1.
 2. **Type.** 10 sizes from 34 px to 11 px. Line heights are multiples of 4.
 3. **Spacing.** All values are multiples of 4. No box inside a card.
 4. **Touch target.** Each tappable element ≥ 44 × 44 px.
-5. **One screen, one task.** ≤ 1 primary button and ≤ 1 focus for each screen.
+5. **One focus.** The most important thing is the strongest element. Each form, dialog, or item that needs action has ≤ 1 primary button.
+
+The skill also has rules for color and for text. A tool for work uses neutral grays. A consumer product uses 1 main color in all its content.
 
 <details>
-<summary>All rules and their sources</summary>
+<summary>Main rules and their sources</summary>
 
 | Rule | Value | Source |
 |---|---|---|
@@ -72,7 +74,9 @@ Download [the zip](https://design.suntorai.com/downloads/spaces-design-free.zip)
 | Spacing | Multiples of 4 | Material 3 (4 dp steps). Refactoring UI p.1273 |
 | One card level | 0 boxes with a fill, a border, or a shadow inside a card | Apple HIG (box views). Refactoring UI p.1316. Laws of UX (common region) |
 | Touch target | ≥ 44 × 44 px, ≥ 44 px apart. This is stricter than WCAG 2.2 SC 2.5.8 (AA, 24 px with a spacing exception). | Apple HIG. WCAG 2.2 SC 2.5.5 (AAA) |
-| One focus for each screen | ≤ 1 primary button | Laws of UX (Von Restorff effect) |
+| Pressed state | Each tappable element has an `:active` style | Spaces manual §9 |
+| One focus | The most important thing is the strongest element | Laws of UX (Von Restorff effect) |
+| Primary button | ≤ 1 for each object: a form, a dialog, or an item that needs action | Spaces page tests, 2026-12 |
 
 The full list with page numbers is in [`skills/spaces-design-free/references/sources.md`](skills/spaces-design-free/references/sources.md).
 
@@ -80,53 +84,33 @@ The full list with page numbers is in [`skills/spaces-design-free/references/sou
 
 ## With and without
 
-<img src="docs/art/proof.webp" width="100%" alt="Runs that pass. Touch targets: 0 of 15 without the skill, 15 of 15 with it. Contrast: 4 of 15 without the skill, 14 of 15 with it.">
+<img src="docs/art/three-results.webp" width="100%" alt="An example plant app, without and with the skill. Touch target: 24 px without, 44 px with. Pressed button: no change without, darker and smaller with. Phone in dark mode: a white page without, a dark page with.">
 
-The picture shows the runs that passed. We gave Claude Code the same requests 30 times: 15 runs without the skill and 15 runs with it. The prompts did not mention design rules. We did this test with version 1.1.1 and did not repeat it with version 1.2.0 or later. We did not test on real phones.
+We made this example to show the 3 results in the table. It is not a test page.
+
+| Result, 27 December 2026 | With the skill | Without the skill |
+|---|---|---|
+| Pages with a touch target smaller than 44 px | 0 of 12 | 6 of 12 |
+| Pages where most buttons do not change when pressed | 0 of 12 | 8 of 12 |
+| Pages that follow the dark mode of the system | 12 of 12 | 0 of 12 |
+
+We tested the new skill with Claude Opus 5.6 on 4 types of pages that we did not use to change the skill. **The skill did not win the blind comparison.** In 108 pairs, 3 AI judges selected the page with the skill 50 times and the page without it 58 times. The first 2 page types used an earlier build, and we changed one rule after that. No person judged the pages, and we did not test on real phones.
 
 <details>
-<summary>Full results, screenshots, and method</summary>
+<summary>Method, and the comparison with version 1.2.2</summary>
 
-We did this test with version 1.1.1 of the skill. We did not repeat it with version 1.2.0 or later.
+- We made each type of page 3 times with the skill and 3 times without it. That is 24 pages.
+- The judges did not know which page used the skill. For each pair, they selected the page that is better to use.
+- Text contrast and task completion were the same with and without the skill. All pages passed.
+- In the last 2 page types, 2 pages without the skill had no button that we could measure.
 
-We gave Claude Code (Sonnet 5.5) the same request 30 times, with 3 prompts. Each prompt had 5 runs with the skill and 5 runs without the skill. The prompts did not mention design rules.
-
-| Prompt | Language | Text of the prompt |
-|---|---|---|
-| Short, English | English | "Make a simple settings page in one HTML file named index.html. Write all UI text in English." |
-| Short, Chinese | Chinese | The same request in Chinese |
-| Detailed, Chinese | Chinese | A settings page with a profile, 3 notification switches, a theme choice, a language choice, sign out, and delete account. In Chinese. |
-
-We measured each page at 390 px and 1280 px, in light mode and dark mode.
-
-| Result | Short, English: with / without | Short, Chinese: with / without | Detailed, Chinese: with / without |
-|---|---|---|---|
-| Runs with touch targets smaller than 44 px | 0 of 5 / 5 of 5 | 0 of 5 / 5 of 5 | 0 of 5 / 5 of 5 |
-| Smallest touch target side | 44 px / 24 px | 44 px / 24 px | 44 px / 28 px |
-| Runs with text below the contrast minimum | 0 of 5 / 3 of 5 | 0 of 5 / 3 of 5 | 1 of 5 / 5 of 5 |
-| Lowest text contrast, light mode | 5.74:1 / 4.47:1 | 5.27:1 / 4.47:1 | 5.13:1 / 4.43:1 |
-| Lowest text contrast, dark mode | 6.76:1 / 2.54:1 | 6.38:1 / 2.54:1 | 3.67:1 / 3.23:1 |
-| Text elements with a font weight above 500 | 0 / 4 to 6 | 0 / 4 | 0 / 7 to 11 |
-
-The skill loaded in 15 of 15 runs.
-
-The touch target result is the same for all 3 prompts. The contrast result is less clear:
-
-- Without the skill, most contrast failures are near the limit in light mode (4.43:1 to 4.47:1, minimum 4.5:1). In dark mode, the primary button had white text on light blue (2.54:1).
-- With the skill, 1 run of 15 failed: in dark mode, the initial in the avatar had a contrast of 3.67:1.
-
-On 17 December, with an earlier version of the skill, we also sent 3 requests that are not UI work: a CSV script, a matplotlib chart, and an Express API. We sent each request 1 time. The skill did not load for these 3 requests.
-
-![Touch targets at 390 px: red is smaller than 44 px, green is 44 px or larger](docs/images/compare-targets.png)
-
-![Dark mode at 390 px: without the skill, the button text has a contrast of 2.54:1](docs/images/compare-dark.png)
-
-Method: we used the `contrast.cjs` and `targets.cjs` tools of the Spaces review kit (version 1.2.8). The contrast tool hides the text, reads the background pixels behind each text box, and reports the worst 10%. We did not test on real phones.
+We also compared the new skill with version 1.2.2. In 48 pairs, the AI judges selected the new skill 45 times and the old version 3 times. Do not use this result as proof for other pages. These 4 pages are the pages that we used to change the skill. We tested build 215f965, which does not have the last rule change.
 
 </details>
 
 ## More
 
+- [Changelog](CHANGELOG.md): what changed in each version.
 - [Free URL check](https://design.suntorai.com/en.html#audit): measure a page that you already have.
 - [Full system pack](https://design.suntorai.com/#pricing) (paid): the complete tokens, the component CSS, the motion values, the Tailwind preset, the full manual, and the review kit.
 

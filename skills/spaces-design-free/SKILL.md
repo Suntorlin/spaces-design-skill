@@ -1,144 +1,127 @@
 ---
 name: spaces-design-free
-description: Core UI rules from the Spaces Design System, each one a number you can measure. Covers color roles and contrast, the type scale, the 4-pixel spacing grid, 44-pixel touch targets, and one primary action per screen. Use this skill whenever you build, restyle, or review a user interface, even when the user does not say "design system". For example, a web page, a React, Vue, or Svelte component, or a Tailwind layout. Also a settings page, a form, a dashboard, a landing page, or a mobile screen. Also use it when the user asks for a UI that is clean, minimal, accessible, or consistent, or asks why a UI looks cluttered. Do not use it for backend code, data charts, or logo and illustration work.
+description: Core UI rules from the Spaces Design System. They tell you what to make prominent, when to use color, and which text a user needs. They also give numbers that you can measure for contrast, type sizes, the 4-pixel spacing grid, and 44-pixel touch targets. Use this skill whenever you build, restyle, or review a user interface, even when the user does not say "design system". For example, a web page, a React, Vue, or Svelte component, or a Tailwind layout. Also a form, a settings page, an admin or data page, a landing page, or a mobile screen. Also use it when the user asks for a UI that is clean, minimal, accessible, or consistent, or asks why a UI looks cluttered. On a page with charts, use it for the page around the charts, not for the charts. Do not use it for backend code, or for logo and illustration work.
 license: MIT
 metadata:
-  version: "1.2.2"
+  version: "1.3.0"
 ---
 
 # Spaces Design · Free core rules
 
-Spaces is a quiet design system. The interface frame uses neutral colors only. Layout, not text, explains the screen. Every rule below is a number that you can measure in a browser.
+A Spaces screen is calm, and the user sees the most important thing first. Layout shows the structure. Words give the facts that layout cannot show.
 
-Apply all five rule groups to each screen that you write. Before you give the result to the user, do the checks in the "Check before you finish" section. The sources for each rule are in `references/sources.md`.
+Sections 1 to 3 need a decision from you for each screen. Make these decisions before you write code. Sections 4 to 6 are fixed numbers. Before you give the result to the user, do the checks in the last section. The sources are in `references/sources.md`.
 
-## 1. Color roles and contrast
+## 1. The most important thing comes first
 
-| Rule | Value | Source |
+1. Decide what the user must do or know first on this screen. Put it at the top. Make it the strongest element.
+2. **Count primary buttons for each object, not for each screen.** An object is the screen itself (one form, one dialog), or one item that needs the user's action now. Each object has at most 1 primary button. Its other actions are secondary.
+3. **When several items need action now, each of these items shows its own primary button.** The button names the action ("Approve"). Do not make the buttons weak because there are many. If some items can wait, sort by urgency and give the items that can wait a secondary button. An item that needs no action has no primary button. A general action for the page, such as "New", is then secondary.
+   - If an item is a choice between two answers (approve or reject), the primary button is the answer that the facts support. If the facts support neither, give both buttons the same visible border.
+4. A secondary button still looks like a button. It has a visible fill or border. Gray text alone is not a button.
+5. An urgent item says why in words ("2 days late"), with a status icon and a status color. A normal item has no status color.
+6. **Data page:** first name the values that are out of range ("Store 4: 9% returns, limit 5%"). Then show the charts. On phones, the main list comes before the charts.
+7. A destructive action is never the primary button of a screen. Its dialog names the object ("Delete space"), and the dialog has a red "Delete" button.
+8. An empty state shows what is missing and one action ("No tasks" + "Add task").
+
+## 2. Color depends on the product
+
+Decide which type of product this is. A product for work is a tool. If you are not sure, select consumer product.
+
+| | Tool | Consumer product |
 |---|---|---|
-| Frame colors | Buttons, links, borders, and body text use neutral grays only. | Spaces §0 principle 1 |
-| Color has a job | Use color only for identity (an avatar, a category) or for status. Do not use color for decoration. | Spaces §0, §12 |
-| Status colors | Red = error or destructive action only. Green = success or done only. Blue = information. Orange = warning. | Spaces §2.2 |
-| Status is not color only | Each status color comes with an icon of a different shape: circle check, triangle, circle "i", octagon "×". | WCAG 2.2 SC 1.4.1 |
-| Body text contrast | ≥ 4.5:1 against the real background. This includes placeholder text and secondary text. | WCAG 2.2 SC 1.4.3 |
-| Large text contrast | ≥ 3:1 only for text ≥ 24 px. Spaces has no bold text, so the 18.7 px bold rule does not apply. | WCAG 2.2 SC 1.4.3 (18 pt = 24 px) |
-| Icons and control edges | ≥ 3:1. An input field needs a visible edge of ≥ 3:1. A bottom border is enough. | WCAG 2.2 SC 1.4.11 |
-| Disabled items | No contrast minimum. | WCAG 2.2 SC 1.4.3 exception |
-| Primary button | Dark neutral fill with light text (or the inverse in dark mode). Not a brand color. | Spaces §12 |
-| Gray levels | Use 3 text levels: primary, secondary, tertiary. Tertiary text must still pass the contrast rule above. | Refactoring UI p.1265 |
+| What it is | Users open it to finish work: admin, records, settings, an editor. An official form is also in this group. | Users select it for pleasure, mood, or taste: food, travel, music, wellness, games. Marketing pages are also in this group. |
+| Palette | Neutral grays for the frame, buttons, links, and text. | Before you write code, select 1 main color, 1 background tint, and 1 picture style. Use the brand colors if they exist. If not, take the colors from the subject: its material, place, or time of day. |
+| Primary button | Dark neutral fill with light text. The inverse in dark mode. | The main color. |
+| Where color goes | Only identity (an avatar, a category) and status. | The background, the primary button, the selected state, and the content of every screen. This includes forms and settings. A colorful picture above plain gray cards is a failure. |
 
-## 2. Type scale
+For all products:
 
-Use only these sizes. All values are in CSS pixels. Each line height is a multiple of 4.
+- Follow the system theme with `prefers-color-scheme`. Give each color a light value and a dark value.
+- Red = error or destructive. Green = done. Blue = information. Orange = warning. Do not use the main color to show a status.
+- Each status has an icon with its own shape. Color is never the only signal.
+- Text contrast ≥ 4.5:1 on the real background. This includes secondary text, placeholder text, and text on a picture or a color. Text ≥ 24 px: ≥ 3:1. Icons and input edges: ≥ 3:1.
 
-| Role | Size / line height | Weight | Use |
-|---|---|---|---|
-| large-title | 34 / 40 | 400 | Page title |
-| title-1 | 28 / 36 | 400 | Document title |
-| title-2 | 22 / 28 | 500 | Card name |
-| title-3 | 20 / 24 | 400 | Section title |
-| headline | 17 / 24 | 500 | Top bar title, dialog title |
-| body | 17 / 24 | 400 | List rows, body text |
-| callout | 16 / 20 | 400, buttons 500 | Buttons, input fields |
-| subhead | 15 / 20 | 400 | Secondary values |
-| footnote | 13 / 16 | 400 | Group labels, key-value text |
-| caption | 12 / 16, multi-line 12 / 20 | 400 | Captions, tooltips |
-| micro | 11 / 12 | 400 | Smallest text. Do not go below 11. |
+## 3. Write what the user must know. Delete what repeats.
 
-Source: the sizes follow the Apple iOS text styles (Spaces §3, decision #4). A small, hand-picked scale with whole-pixel values follows Refactoring UI p.1282–1283.
+For each line, ask: without this line, does the user stop, guess, or make a mistake? If yes, keep the line. If another element already says it, delete the line.
 
-Rules for the scale:
+**Always write these when they apply:**
 
-1. The maximum font weight is 500. This is a Spaces brand choice (decision #22).
-2. Do not show hierarchy with 1 px or with one weight step only. When two items in one area must look different, also change the color, the size step, or the position. Source: Material 3 p.718.
-3. Text in an input field is 16 px minimum. Below 16 px, iOS Safari zooms the page when the field gets focus.
-4. Times, counters, and amounts use tabular numbers (`font-variant-numeric: tabular-nums`). Source: Material 3 p.720.
+- The name of the product, on the first screen.
+- The state now, with numbers: what is done, what is next, what is late.
+- Before a form or a long task: what to prepare, and how long it takes.
+- In a form: which fields are required, and the format of a value. Mark only the smaller group, in words: "(optional)" or "(required)".
+- For an activity, such as an exercise or a setup step: how to do it, in 1 to 3 short sentences.
+- For a choice: what it costs or changes.
 
-## 3. Spacing (multiples of 4)
+**Always delete these:** eyebrow labels, a subtitle that repeats the title, an intro that describes the page ("Here you can see…"), and slogans. Do not show the same label twice.
 
-All spacing, sizes, and line heights are multiples of 4. Do not use 2, 6, 10, 14, or 18.
+A tooltip is only for help that users seldom need. Do not put an "always write" item in a tooltip or in placeholder text.
 
-| Level | Value | Between |
-|---|---|---|
-| L1 | 4 | Icon and its text. Key and value. Two lines in one item. |
-| L2 | 8 | Items in one group. Label and its input field. |
-| L3 | 12 | Leading, main, and trailing parts of one row |
-| Inset | 16 (12 for containers < 200 px wide or < 64 px high) | Container padding |
-| L4 | 24 | Blocks: header, card area, list |
-| L5 | 32 | Sections |
-| Page margin | 20 | Left and right screen edge on phones |
+**Forms:**
 
-Rules:
+- **Long form (more than 1 screen):** show progress, and update it while the user works. For example: "Step 2 of 4", or "6 of 14 required fields done".
+- **Errors:** put the error below its field, and keep the format hint visible. For 2 or more errors, also put a summary with links at the top of the form, and move the focus to it. For 1 error, move the focus to the field.
 
-1. Items that belong together are closer. The gap inside a group is smaller than the gap between groups. Source: Refactoring UI p.1279–1281.
-2. A container has the same padding on all 4 sides. Source: Spaces §4, decision #15.
-3. Inner corner radius = outer radius − padding. Source: Spaces §6.
-4. Use spacing first to make groups. Use a background color second. Use a border last. Source: Refactoring UI p.1316–1317.
-5. One card level. Do not put a box that has a fill, a border, or a drop shadow inside a card. Inside a card, show sub-groups with spacing (8 inside a group, 24 between groups), a small label, or a hairline. Count of boxes inside cards = 0. Source: Apple HIG (box views), Refactoring UI p.1316–1317, Laws of UX (common region), Spaces §4.1 and decision #38.
-6. These do not count as boxes: buttons, inputs, chips, switches, tabs, code blocks, images, video, status alerts, popovers, and table row stripes. A bordered box around a table inside a card counts.
+**Style:** Write in the language of the user's request. Use sentence case. Do not use exclamation marks or marketing words. Put short values on one line, joined with " · " ("3 comments · Due Friday"). A list item has 1 line, or 2 lines at most. Instructions, body text, tables, and narrow screens can use more lines.
 
-Sources for the 4-pixel grid: Material 3 increases component padding in 4 dp steps (p.661). Spaces §4 and decision #1.
+## 4. Type (px, size / line height)
 
-## 4. Touch targets (44 px)
+Use only these sizes:
 
-| Rule | Value | Source |
-|---|---|---|
-| Target size | Each element that the user can tap or click has a hit area ≥ 44 × 44 px. | Apple HIG and WCAG 2.2 SC 2.5.5 (AAA) |
-| Small visual | When the visible element is smaller than 44 px, extend the hit area with padding or a pseudo-element. | Spaces §9 |
-| Spacing between targets | Center-to-center distance of two adjacent targets ≥ 44 px. Hit areas do not overlap. | Spaces §9, decision #10 |
-| Make the visible part larger | When you can, make the full row or the label tappable. Users aim at what they see. | Spaces §9 |
-| Press feedback | Each tappable element has a pressed state. Hover is not feedback, because touch screens have no hover. | Spaces §9 |
-| Focus | Keyboard focus shows a 2 px ring. | Spaces §9 |
-| Icon-only buttons | Use them only for close (✕), accept (✓), add (+), more (…), and help (?). Give each one an `aria-label` and a tooltip. For other actions, use a button with text. | NN/g icon study (47% read "×" as close), Spaces decision #29 |
+- 34/40 page title. 28/36 document title. 22/28 card name, weight 500. 20/24 section title.
+- 17/24 body and list rows. The top bar title and the dialog title also use 17/24, with weight 500.
+- 16/20 buttons (weight 500) and input fields. 15/20 secondary values. 13/16 group labels.
+- 12/16 captions (12/20 for more than 1 line). 11/12 is the smallest text.
 
-Two rules apply to target size. Keep them separate when you report results:
+1. The weight is 400 when the list gives no weight. The maximum weight is 500.
+2. Do not show hierarchy with 1 px or one weight step only. Also change the color, the size step, or the position.
+3. Text in an input field is ≥ 16 px. If it is smaller, iOS Safari zooms the page.
+4. Times, counters, and amounts use `font-variant-numeric: tabular-nums`.
 
-- Spaces and Apple HIG: each target ≥ 44 × 44 px. Report the count of targets below 44 px.
-- WCAG 2.2 SC 2.5.8 (AA): each target ≥ 24 × 24 px. A smaller target also passes when a 24 px circle on its center touches no other target. The circle also must not touch the circle of another small target. A link inside a sentence also passes. Report only the targets that fail after these exceptions.
+## 5. Spacing
 
-Spaces uses 44 px for every target.
+All spacing, line heights, and component sizes are multiples of 4. Font sizes, borders, and focus rings are exceptions.
 
-## 5. One screen, one task, one focus
+| Value | Between |
+|---|---|
+| 4 | An icon and its text. Two lines in one item. |
+| 8 | Items in one group. A label and its input field. |
+| 12 | The parts of one row |
+| 16 | Container padding, the same on all 4 sides (12 in containers < 200 px wide or < 64 px high) |
+| 20 | The left and right edge of a phone screen |
+| 24 | Blocks: header, card area, list |
+| 32 | Sections |
 
-| Rule | Value | Source |
-|---|---|---|
-| One task | Each screen serves one task. Delete each element that does not serve it. | Spaces §0 |
-| One primary action | ≤ 1 primary button for each screen. | Spaces §10, §12 |
-| One focus | ≤ 1 element per screen gets visual emphasis. | Laws of UX, Von Restorff effect, p.1197 |
-| Fewer choices | At each decision point, show a default or a recommended option. | Laws of UX, Hick's law, p.1183 |
-| No extra text | Do not add eyebrow labels, subtitles, intro paragraphs, or "description" lines. Keep the title and the key values. | Spaces §0 principle 5, §13 |
-| Low-use help | Put help text that users seldom need into a tooltip. Put states that need attention into an alert. | Spaces §13 |
-| Empty state | Show one action ("No tasks" + "Add task"). Do not add an explanation sentence. | Spaces §13 |
-| Destructive actions | A destructive action is never the primary button of a screen. Its warning dialog names the object ("Delete space"). | Spaces §11, Refactoring UI p.1271 |
-| Text style | Sentence case. No exclamation marks. No marketing words. | Spaces §13, decision #23 |
-| UI language | Write the UI text in the language of the user's request. This skill is in English. The UI that you build is not always in English. | Spaces §16 |
-| One line when it fits | Put short values (status, count, date, author) on one line, joined with " · ". Write "3 comments", not "Comments: 3". A list item uses 1 line. Use a second line only when 1 line does not fit. Do not use more than 2 lines. Exceptions: body text, data that users compare item by item (use a table), and narrow screens. | Apple HIG (lists, p.647), Material 3 (lists, p.788), Refactoring UI p.1268, Spaces §5.4 and decision #39 |
-| Edit in place | A value that users can change (a name, a status, a date, a cover image) is itself the editor. Click the value to change it in place. Do not put an "Edit" or "Change" text button next to it. On hover, show a light fill. On touch screens, show a permanent mark: a dotted underline for text, a ▾ for a choice, a camera badge on an image. Enter saves. Esc cancels. If the save fails, show the old value again and say why. | Apple HIG (direct manipulation, p.253), NN/g (edit in place), Spaces §10.2 and decision #45 |
-| Expand in place | Use this only for lists where users read a detail and stay, for example memories, settings, or a run tree. For items that users open to work on, for example tasks or reports, open their page, and restore the scroll position when users go back. When users tap a row in such a list, open its detail directly below that row. Do not show the detail at the top of the page or in another area. Keep only 1 row open. The tapped row must not move: when a row above it closes, adjust the scroll position by the same height. Set `aria-expanded` on the row. Enter or Space opens, Esc closes. | Apple HIG (disclosure controls, p.644–645), NN/g (accordions on mobile, p.2474), Spaces §10.3 and decision #46 |
-| No repeated labels | Do not show the same label twice, for example a group label and a row label with the same word. | Spaces §12 |
+1. The gap inside a group is smaller than the gap between groups.
+2. Make groups with spacing first, then with a background color, then with a border.
+3. One card level. Do not put a box with a fill, a border, or a shadow inside a card. Use spacing, a small label, or a hairline. Controls, media, code blocks, status alerts, popovers, and table row stripes are not boxes.
+4. Inner corner radius = outer radius − padding.
+
+## 6. Touch and interaction
+
+1. Each element that the user can tap has a hit area ≥ 44 × 44 px. If the visible part is smaller, extend the hit area with padding or a pseudo-element. When you can, make the full row or the label tappable.
+2. Adjacent targets are ≥ 44 px apart, center to center. Hit areas do not overlap.
+3. Each tappable element has a pressed state (`:active`). Hover is not feedback, because touch screens have no hover.
+4. Keyboard focus shows a 2 px ring.
+5. Icon-only buttons: use them only for close (✕), accept (✓), add (+), more (…), and help (?). Give each one an `aria-label` and a tooltip. Other actions use text.
+6. **Edit in place.** A value that users can change is itself the editor. Click it to change it. Do not add an "Edit" button next to it. Show a light fill on hover, and a permanent mark on touch screens (a dotted underline, a ▾). Enter saves. Esc cancels. If the save fails, show the old value and the reason.
+7. **Expand in place.** Use this only for lists where users read a detail and stay, such as settings. The detail opens directly below the row, and the row does not move. Keep 1 row open. Set `aria-expanded`.
+8. **Work through a list.** When users handle many items one after the other, such as an inbox or a review queue, keep the list on the screen. At ≥ 1024 px, show the list and the open item side by side. After an action, open the next item. On phones, the item opens on its own page, and the scroll position returns when users go back.
 
 ## Check before you finish
 
-Do these checks on the rendered page, not on the source code. If you cannot open a browser, say "not checked" for each item that you did not measure.
+Check the rendered page at 390 px and at 1280 px, in light mode and in dark mode. If you cannot open a browser, write "not checked" for each item that you did not measure.
 
-1. **Contrast.** For each text style and each icon, calculate the contrast ratio against the real background color. Body text ≥ 4.5:1. Text ≥ 24 px ≥ 3:1. Icons and input edges ≥ 3:1. Check light mode and dark mode.
-2. **Targets.** Paste the script from `references/check-targets.js` into the browser console. It lists each tappable element with a hit area < 44 × 44 px. The list must be empty.
-3. **Grid.** Each padding, margin, gap, and line height is a multiple of 4.
-4. **Cards.** Count the boxes with a fill, a border, or a drop shadow inside each card. Do not count the items in rule 6 of section 3. The count is 0.
-5. **Scale.** Each font size is in the type scale table. No weight is above 500.
-6. **Focus.** Count the primary buttons on each screen. The count is 0 or 1. Count the emphasized elements. The count is 0 or 1.
-7. **Text.** Delete each eyebrow, subtitle, and description line. If the screen is still clear without a line, keep the line deleted.
-8. **Lines.** Find 3 or more short lines (less than 20 characters each) stacked in one item. Join them into 1 line with " · ". Each list item has 1 or 2 lines.
+1. **First look.** Look at the first phone screen only. You can see what needs action, and its button looks like a button. Each object has at most 1 primary button.
+2. **Color.** Consumer product: the main color is in the content of every screen, not only in the picture. Tool: each color shows identity or status.
+3. **Words.** Find each "always write" item on the screen. Then delete the lines that repeat.
+4. **Forms.** Submit the form with 2 errors. The format hints are still visible, and the summary is at the top.
+5. **Contrast.** Measure each text style, icon, and input edge on its real background.
+6. **Targets.** Paste `references/check-targets.js` into the browser console. The list must be empty. Then make sure that each tappable element has an `:active` style.
+7. **Numbers.** Spacing and line heights are multiples of 4. Font sizes are in the list. No weight is above 500. There are 0 boxes inside cards.
 
-Report the measured numbers to the user, for example: "Smallest contrast 4.9:1. Smallest target 44 × 44."
+Report the numbers, for example: "Smallest contrast 4.9:1. Smallest target 44 × 44." 44 px is the Spaces and Apple rule (WCAG 2.2 SC 2.5.5, AAA). WCAG 2.2 SC 2.5.8 (AA) is a separate rule: 24 px, with exceptions for spacing and for links in a sentence. A target of 24 to 43 px is not a WCAG AA failure.
 
-## What the full Spaces system adds
-
-This free skill holds the core rules only. The paid Spaces system pack adds these items:
-
-- The complete tokens, with light, dark, and high-contrast values.
-- The component CSS and the Tailwind preset.
-- The motion values.
-- The full manual with all decision records.
-- The review-kit measurement tools.
- Prices and download: https://design.suntorai.com/#pricing
+The paid Spaces system pack adds the complete tokens, component CSS, a Tailwind preset, motion values, the full manual, and the review-kit tools: https://design.suntorai.com/#pricing

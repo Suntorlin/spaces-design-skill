@@ -4,42 +4,39 @@
 
 Apply these rules to each UI change. Measure them on the rendered page before you finish. Report the numbers. Write "not checked" for each item that you did not measure.
 
-### Color and contrast
-- Buttons, links, borders, and body text use neutral grays only. Use color only for identity or status.
-- Red = error or destructive only. Green = success only. Blue = information. Orange = warning.
-- Each status color comes with an icon of a different shape (WCAG 2.2 SC 1.4.1).
-- Body text, secondary text, and placeholder text: contrast ≥ 4.5:1 (WCAG 2.2 SC 1.4.3).
-- Text ≥ 24 px: contrast ≥ 3:1. Icons and input field edges: ≥ 3:1 (WCAG 2.2 SC 1.4.11).
-- The primary button is a dark neutral fill with light text. It is not a brand color.
+### The most important thing comes first
+- Put what the user must do or know first at the top. Make it the strongest element.
+- Count primary buttons for each object, not for each screen. An object is the screen itself, or one item that needs action now. Each object has at most 1 primary button.
+- When several items need action now, each one shows its own primary button. Do not make the buttons weak because there are many. If an item is a choice (approve or reject), the primary button is the answer that the facts support. Items that can wait have a secondary button. Items that need no action have no primary button.
+- A secondary button has a visible fill or border. An urgent item says why in words ("2 days late").
+- Data page: first name the values that are out of range. Then show the charts. On phones, the main list comes before the charts.
+- A destructive action is never the primary button of a screen. An empty state shows what is missing and one action.
 
-### Type scale (px, size / line height)
-- 34/40, 28/36, 22/28, 20/24, 17/24, 16/20, 15/20, 13/16, 12/16 (multi-line 12/20), 11/12. Use no other sizes. Do not go below 11.
-- Font weight ≤ 500.
-- Do not show hierarchy with 1 px or one weight step only. Also change the color, the size step, or the position.
-- Input field text ≥ 16 px. Times and counters use `tabular-nums`.
+### Color depends on the product
+- Tool (a product for work, or an official form): neutral grays, and a dark neutral primary button. Use color only for identity or status.
+- Consumer product (all others, and marketing pages): before you write code, select 1 main color, 1 background tint, and 1 picture style. Take them from the brand or the subject. Use them in the background, the primary button, the selected state, and the content of every screen.
+- Follow `prefers-color-scheme`. Give each color a light value and a dark value.
+- Red = error or destructive. Green = done. Blue = information. Orange = warning. Each status has an icon with its own shape.
+- Contrast on the real background: text ≥ 4.5:1. Text ≥ 24 px, icons, and input edges ≥ 3:1.
 
-### Spacing
-- All spacing, sizes, and line heights are multiples of 4.
-- Gaps: 4 (icon and text), 8 (items in a group), 12 (parts of a row).
-- Container padding: 16. Small containers: 12.
-- Gaps between blocks: 24. Gaps between sections: 32. Phone page margin: 20.
-- Gaps inside a group are smaller than gaps between groups. Padding is the same on all 4 sides.
-- One card level: no box with a fill, a border, or a drop shadow inside a card. Inside a card, group with spacing, a small label, or a hairline. Controls, media, status alerts, and table row stripes do not count.
+### Write what the user must know. Delete what repeats.
+- Always write the product name, and the state now with numbers.
+- Before an action, write what to prepare, which fields are required, and the format of a value. Also write how to do an activity, and what a choice costs.
+- Do not hide this text in a tooltip or in placeholder text.
+- Delete eyebrow labels, subtitles that repeat the title, intros that describe the page, and labels that appear twice.
+- Long form (more than 1 screen): show progress, and update it while the user works.
+- Form errors: put the error below its field, and keep the format hint visible. For 2 or more errors, add a summary with links at the top of the form.
+- Use the language of the user's request, sentence case, and no exclamation marks. Join short values on one line with " · ". A list item has 1 or 2 lines.
 
-### Touch targets
-- Each tappable element has a hit area ≥ 44 × 44 px (Apple HIG, WCAG 2.2 SC 2.5.5 AAA). This is stricter than WCAG 2.2 SC 2.5.8 (AA, 24 px with a spacing exception). Report the two results separately.
-- Adjacent targets are ≥ 44 px apart, center to center. Hit areas do not overlap.
-- Each tappable element has a pressed state and a 2 px focus ring.
-- Icon-only buttons: close (✕), accept (✓), add (+), more (…), help (?) only. Each has an `aria-label` and a tooltip.
+### Numbers
+- Type (px, size / line height): 34/40, 28/36, 22/28, 20/24, 17/24, 16/20, 15/20, 13/16, 12/16 (multi-line 12/20), 11/12.
+- Weight ≤ 500. Input text ≥ 16. Changing numbers use `tabular-nums`.
+- Spacing is a multiple of 4. Gaps: 4 icon and text, 8 in a group, 12 parts of a row, 24 blocks, 32 sections. Container padding: 16. Phone page edge: 20.
+- One card level: no box with a fill, a border, or a shadow inside a card. Controls, media, and status alerts are not boxes.
 
-### One screen, one task
-- ≤ 1 primary button for each screen. ≤ 1 emphasized element for each screen.
-- No eyebrow labels, subtitles, intro paragraphs, or description lines. Keep the title and the key values.
-- Empty states show one action. Destructive actions are never the primary button.
-- English text uses sentence case. No exclamation marks.
-- Write the UI text in the language of the user's request. Do not show the same label twice.
-- Put short values (status, count, date, author) on one line, joined with " · ". A list item has 1 line, or 2 lines when 1 line does not fit. Exceptions: body text, data for item-by-item comparison (use a table), narrow screens.
-- Edit in place: a value that users can change is itself the editor. Click it to change it. Do not add an "Edit" or "Change" button next to it. Show a light fill on hover and a permanent mark on touch screens. Enter saves, Esc cancels, a failed save shows the old value and the reason.
-- Expand in place: use it only for lists where users read a detail and stay, for example memories or settings. A tapped row opens its detail directly below it, never at the top of the page. Tasks and reports open their own page, and going back restores the scroll position. Keep 1 row open. The tapped row does not move. Use `aria-expanded`. Enter or Space opens, Esc closes.
+### Touch
+- Each tappable element has a hit area ≥ 44 × 44 px, a pressed state (`:active`), and a 2 px focus ring. Hit areas do not overlap.
+- Icon-only buttons: close, accept, add, more, and help only. Each has an `aria-label` and a tooltip.
+- A value that users can change is itself the editor. Do not add an "Edit" button next to it.
 
-The paid Spaces system pack adds the complete tokens, component CSS, motion values, the Tailwind preset, the full manual, and the review-kit tools: https://design.suntorai.com/#pricing
+The paid Spaces system pack adds the complete tokens, component CSS, a Tailwind preset, motion values, the full manual, and the review-kit tools: https://design.suntorai.com/#pricing
